@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Abraaj Realty</title>
+  <meta name="description" content="Learn about Abraaj Realty, a real estate company focused on quality, trust and thoughtfully delivered property solutions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17231b;
+      --green: #24613e;
+      --deep-green: #123a28;
+      --cream: #f3f7ef;
+      --paper: #ffffff;
+      --sage: #65b849;
+      --gold: #65b849;
+      --lime: #65b849;
+      --line: #e4eae3;
+      --muted: #69756c;
+      --shadow: 0 18px 50px rgba(20,55,34,.11);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+
+    .shell { width: min(1160px, calc(100% - 44px)); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 78px;
+      border-bottom: 1px solid rgba(228,234,227,.8);
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(12px);
+    }
+    header.scrolled {
+      height: 78px;
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; font-family: "Manrope", sans-serif; font-weight: 700; letter-spacing: .02em; }
+    .brand img { width: 96px; height: 70px; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; gap: 34px; font-size: 14px; }
+    .nav-links a {
+      font-weight: 650;
+      position: relative;
+    }
+    .nav-links a.active::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 2px; background: var(--ink);
+    }
+    .nav-links .button,
+    .cta a,
+    .button {
+      border: 0;
+      border-radius: 5px;
+      background: var(--green);
+      color: #fff;
+    }
+    .nav-links .button:hover,
+    .cta a:hover,
+    .button:hover {
+      background: var(--deep-green);
+      color: #fff;
+    }
+
+    .hero {
+      min-height: 600px;
+      background: linear-gradient(112deg, #f3f7ef 0%, #ffffff 78%);
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 72px max(48px, calc((100vw - 1180px) / 2));
+      padding-left: max(48px, calc((100vw - 1180px) / 2));
+      padding-right: 72px;
+    }
+    .eyebrow {
+      display: flex; align-items: center; gap: 12px;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .eyebrow::before { content: ""; width: 38px; height: 1px; background: var(--gold); }
+    h1, h2, h3 { font-family: "Manrope", sans-serif; margin-top: 0; }
+    h1 { max-width: 650px; font-size: clamp(48px, 5.7vw, 78px); line-height: .98; letter-spacing: -.055em; margin-bottom: 28px; }
+    .hero-copy p { max-width: 520px; font-size: 18px; line-height: 1.75; color: #536159; }
+    .hero-image { position: relative; overflow: hidden; }
+    .hero-image img { height: 100%; object-fit: cover; }
+    .hero-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(24,36,31,.08), transparent 35%); pointer-events: none; }
+
+    .intro { display: grid; grid-template-columns: .8fr 1.2fr; gap: 100px; padding: 120px 0; }
+    .intro h2 { font-size: clamp(38px, 4vw, 58px); line-height: 1.08; letter-spacing: -.045em; }
+    .intro-text { padding-top: 8px; }
+
+    .director-message { background: var(--cream); padding: 100px 0; }
+    .director-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 80px; align-items: start; }
+    .director-grid h2 { font-size: clamp(38px, 4vw, 54px); line-height: 1.08; letter-spacing: -.045em; }
+    .director-quote { margin: 0 0 28px; font-family: "Manrope", sans-serif; font-size: clamp(24px, 2.7vw, 38px); line-height: 1.45; letter-spacing: -.03em; }
+    .director-copy p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .signature { margin-top: 30px; color: var(--ink) !important; }
+    .signature strong { display: block; font-family: "Manrope", sans-serif; }
+
+    .vision { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; padding: 110px 0; }
+    .vision-card { border: 1px solid var(--line); padding: 52px; }
+    .vision-card h2 { font-size: 34px; letter-spacing: -.035em; }
+    .vision-card p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .brand-line { display: block; margin-top: 32px; color: var(--deep-green); font-family: "Manrope", sans-serif; font-size: 18px; text-transform: uppercase; letter-spacing: .14em; }
+    .intro-text .lead { font-size: 21px; line-height: 1.65; margin: 0 0 28px; }
+    .intro-text p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .stats { background: var(--deep-green); color: white; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat { min-height: 190px; display: flex; flex-direction: column; justify-content: center; padding: 30px 48px; border-right: 1px solid rgba(255,255,255,.12); }
+    .stat:last-child { border-right: 0; }
+    .stat strong { font-family: "Manrope", sans-serif; font-size: 42px; letter-spacing: -.04em; }
+    .stat span { margin-top: 8px; color: #bdc7c0; font-size: 13px; text-transform: uppercase; letter-spacing: .12em; }
+
+    .values { padding: 120px 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 52px; }
+    .section-heading h2 { max-width: 620px; font-size: clamp(38px, 4vw, 56px); line-height: 1.08; letter-spacing: -.045em; margin: 0; }
+    .section-heading p {
+      max-width: 360px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .value-card { border-top: 1px solid var(--ink); padding-top: 24px; }
+    .value-card .number { display: block; color: var(--gold); font-size: 13px; margin-bottom: 48px; }
+    .value-card h3 { font-size: 24px; margin-bottom: 14px; }
+    .value-card p {
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 330px;
+    }
+
+    .management { padding: 110px 0; }
+    .management-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .team-card { border-top: 1px solid var(--ink); padding-top: 24px; }
+    .team-card h3 { margin-bottom: 6px; font-size: 22px; }
+    .team-role { display: block; color: var(--green); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 16px; }
+    .team-card p {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .story { background: var(--cream); padding: 100px 0; }
+    .story-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 80px; }
+    .story-images {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      align-items: center;
+    }
+    .story-images img,
+    .story-images img:last-child {
+      height: 300px;
+      margin: 0;
+      object-fit: cover;
+      object-position: center;
+    }
+    .story-copy h2 { font-size: clamp(38px, 4vw, 54px); line-height: 1.08; letter-spacing: -.045em; }
+    .story-copy p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .affiliations { padding: 100px 0; }
+    .affiliations-heading { margin-bottom: 40px; }
+    .affiliation-logos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .affiliation-logo {
+      background: transparent;
+    }
+    .affiliation-logo img {
+      width: 100%;
+      height: 134px;
+      max-width: 220px;
+      object-fit: contain;
+    }
+
+    .cta { margin: 90px auto; background: var(--green); color: white; min-height: 280px; display: flex; align-items: center; justify-content: space-between; padding: 54px 64px; }
+    .cta h2 { max-width: 620px; font-size: clamp(34px, 4vw, 52px); line-height: 1.08; letter-spacing: -.04em; margin: 0; }
+    .cta a { flex: 0 0 auto; padding: 16px 22px; border: 1px solid rgba(255,255,255,.75); font-size: 14px; }
+
+    footer { border-top: 1px solid var(--line); padding: 34px 0; }
+    footer .shell { display: flex; justify-content: space-between; color: #748078; font-size: 13px; }
+
+    @media (max-width: 900px) {
+      .nav-links a:not(.button) { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { min-height: 460px; padding: 64px 24px; }
+      .hero-image { height: 420px; }
+      .intro, .director-grid, .story-grid { grid-template-columns: 1fr; gap: 44px; }
+      .vision { grid-template-columns: 1fr; }
+      .management-grid { grid-template-columns: 1fr; }
+      .intro { padding: 88px 0; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: 0; }
+      .value-grid { grid-template-columns: 1fr; }
+      .value-card { margin-bottom: 18px; }
+      .value-card .number { margin-bottom: 26px; }
+      .story-images { order: 2; }
+      .cta { margin: 60px auto; padding: 48px 36px; flex-direction: column; align-items: flex-start; gap: 32px; }
+      .brand-partners .shell { flex-wrap: wrap; gap: 24px 36px; }
+      .brand-partners img { max-width: 130px; height: 58px; }
+      .brand-partners img:first-child { height: 76px; }
+    }
+
+    @media (max-width: 560px) {
+      .shell { width: min(100% - 32px, 1180px); }
+      header { height: 76px; }
+      .nav-links .button { padding: 10px 12px; }
+      h1 { font-size: 48px; }
+      .hero-copy p { font-size: 16px; }
+      .hero-image { height: 330px; }
+      .intro h2, .section-heading h2, .story-copy h2 { font-size: 38px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 20px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat { min-height: 150px; padding: 24px; }
+      .stat strong { font-size: 34px; }
+      .story-images { grid-template-columns: 1fr .55fr; }
+      .story-images img { height: 330px; }
+      .story-images img:last-child { height: 220px; }
+      footer .shell { flex-direction: column; gap: 8px; }
+    }
+
+    :root {
+      --green: #183f2d;
+      --green-dark: #0d2d20;
+      --gold: #b69a58;
+      --cream: #f5f3ec;
+      --white: #ffffff;
+      --ink: #1d2922;
+      --muted: #69766e;
+    }
+
+    body {
+      background: var(--white);
+    }
+
+    header {
+      height: 86px;
+      border-bottom: 1px solid rgba(24, 63, 45, .1);
+      background: rgba(255, 255, 255, .96);
+      backdrop-filter: blur(12px);
+      transition: height .35s ease, box-shadow .35s ease;
+    }
+
+    header.scrolled {
+      height: 74px;
+      box-shadow: 0 12px 35px rgba(13, 45, 32, .08);
+    }
+
+    .nav-links a {
+      transition: color .25s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 100%;
+      height: 1px;
+      background: var(--green);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .35s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-links .button,
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background .35s ease, color .35s ease, transform .35s ease;
+    }
+
+    .nav-links .button:hover,
+    .button:hover {
+      background: var(--green-dark);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      min-height: 650px;
+    }
+
+    .hero-copy {
+      animation: heroCopyIn 1s cubic-bezier(.22, 1, .36, 1) .15s both;
+    }
+
+    .hero-image {
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      transform: scale(1.05);
+      animation: heroImageIn 1.4s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .hero-image::after {
+      background: linear-gradient(90deg, rgba(13,45,32,.12), transparent 45%);
+    }
+
+    .intro,
+    .director-grid,
+    .management-grid,
+    .story-grid,
+    .affiliations-heading {
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .story-images {
+      overflow: hidden;
+    }
+
+    .story-images img {
+      transition: transform .8s cubic-bezier(.22, 1, .36, 1), filter .8s ease;
+    }
+
+    .story-images img:hover {
+      transform: scale(1.025);
+      filter: saturate(1.08);
+    }
+
+    .team-card,
+    .affiliation-logo {
+      transition: transform .45s cubic-bezier(.22, 1, .36, 1),
+                  border-color .45s ease,
+                  box-shadow .45s ease;
+    }
+
+    .team-card:hover,
+    .affiliation-logo:hover {
+      transform: translateY(-7px);
+      border-color: rgba(182, 154, 88, .55);
+      box-shadow: 0 18px 45px rgba(13,45,32,.09);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-one { transition-delay: .12s; }
+    .reveal-delay-two { transition-delay: .24s; }
+    .reveal-delay-three { transition-delay: .36s; }
+
+    .management {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .director-message,
+    .management,
+    .affiliations {
+      position: relative;
+    }
+
+    .director-message::before,
+    .management::before,
+    .affiliations::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(135deg, transparent 70%, rgba(182,154,88,.035));
+    }
+
+    footer {
+      background: var(--green-dark);
+    }
+
+    @keyframes heroCopyIn {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heroImageIn {
+      from { opacity: 0; transform: scale(1.12); }
+      to { opacity: 1; transform: scale(1.05); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      header { height: 76px; }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-image {
+        min-height: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="shell" aria-label="Primary navigation">
+      <a class="brand" href="#" aria-label="Abraaj Realty home">
+        <img src="ABRAAJ/ABRAAJ/logo%20png/ABRAAJ%20LOGO.png" alt="Abraaj Realty">
+      </a>
+      <div class="nav-links">
+        <a href="#about" class="active">About</a>
+        <a href="#values">Expertise</a>
+        <a href="#story">Projects</a>
+        <a href="#contact" class="button">Get in touch</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">About Abraaj Realty</div>
+        <h1>Building value. Creating places.</h1>
+        <p>A people-first real estate company bringing insight, quality and thoughtful execution to every property journey.</p>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Modern luxury residential property in Abuja">
+      </div>
+    </section>
+
+    <section class="intro shell" id="about">
+      <h2>Real estate, with purpose and perspective.</h2>
+      <div class="intro-text">
+        <p class="lead">Abraaj Realty creates and supports meaningful property opportunities through trusted advice, market understanding and a commitment to quality.</p>
+        <p>Our approach combines careful planning with a clear understanding of people and place. From identifying opportunity to guiding the next step, we focus on solutions that are practical, considered and built to create lasting value.</p>
+      </div>
+    </section>
+
+    <section class="director-message" id="welcome">
+      <div class="director-grid shell">
+        <h2>From our Managing Director</h2>
+        <div class="director-copy">
+          <blockquote class="director-quote">“Welcome to Abraaj Realty. We are committed to creating enduring value through service, sound judgement and a deep understanding of every client’s ambition.”</blockquote>
+          <p>At Abraaj Realty, every relationship begins with trust. We listen closely, advise honestly and remain focused on delivering property outcomes that are practical today and valuable over time. Our team brings disciplined thinking and a collaborative spirit to every engagement, ensuring that each decision serves the wider vision.</p>
+          <p>We appreciate the confidence placed in us and look forward to helping individuals, families and businesses shape their next property opportunity.</p>
+          <p class="signature"><strong>Abdullahi Khaleel Abdussalam</strong>Managing Director, Abraaj Realty</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Company highlights">
+      <div class="stats-grid shell">
+        <div class="stat"><strong>01</strong><span>Trusted partnership</span></div>
+        <div class="stat"><strong>360°</strong><span>Property perspective</span></div>
+        <div class="stat"><strong>100%</strong><span>Client commitment</span></div>
+        <div class="stat"><strong>+</strong><span>Future-focused thinking</span></div>
+      </div>
+    </section>
+
+    <section class="values shell" id="values">
+      <div class="section-heading">
+        <h2>What guides every decision.</h2>
+        <p>Strong relationships and enduring spaces begin with clarity, integrity and attention to detail.</p>
+      </div>
+      <div class="value-grid">
+        <article class="value-card">
+          <span class="number">01</span>
+          <h3>Integrity</h3>
+          <p>We act transparently and responsibly, building trust through honest advice and dependable service.</p>
+        </article>
+        <article class="value-card">
+          <span class="number">02</span>
+          <h3>Quality</h3>
+          <p>We pay attention to the details that matter, from initial thinking through to the finished outcome.</p>
+        </article>
+        <article class="value-card">
+          <span class="number">03</span>
+          <h3>Vision</h3>
+          <p>We look beyond the immediate to identify opportunities that support sustainable, long-term value.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="vision shell" aria-label="Our vision and mission">
+      <article class="vision-card">
+        <div class="eyebrow">Our vision</div>
+        <h2>To set a lasting standard for thoughtful real estate.</h2>
+        <p>We envision a property market shaped by informed decisions, responsible development and places that continue to create value for generations.</p>
+        <span class="brand-line">Trusted. Tested. Timeless.</span>
+      </article>
+      <article class="vision-card">
+        <div class="eyebrow">Our mission</div>
+        <h2>Make every property journey clear, confident and purposeful.</h2>
+        <p>Through market insight, professional stewardship and attentive service, we connect people with opportunities that align with their needs and long-term ambitions.</p>
+      </article>
+    </section>
+
+    <section class="management shell" id="management">
+      <div class="section-heading">
+        <h2>Management team.</h2>
+        <p>A collective of experienced professionals guiding strategy, delivery and client service across the business.</p>
+      </div>
+      <div class="management-grid">
+        <article class="team-card">
+          <h3>Abdullahi Khaleel Abdussalam</h3>
+          <span class="team-role">Managing Director</span>
+          <p>Provides strategic leadership for Abraaj Realty, aligning the company’s vision, partnerships and commercial priorities. He champions sound judgment, trusted relationships and a disciplined approach to creating long-term property value.</p>
+          <p><strong>Experience:</strong> Leadership and management experience overseeing business direction, stakeholder relationships and the delivery of real estate opportunities.</p>
+        </article>
+        <article class="team-card">
+          <h3>Kamil Auwal Abubakar</h3>
+          <span class="team-role">Director of Operations</span>
+          <p>Oversees day-to-day operations and project delivery, coordinating people, processes and resources to ensure work is executed efficiently. He focuses on dependable service, clear communication and consistent standards across the business.</p>
+          <p><strong>Experience:</strong> Operations and project experience supporting coordinated execution, resource management and consistent service delivery.</p>
+        </article>
+        <article class="team-card">
+          <h3>Bashir Saleh Abdul</h3>
+          <span class="team-role">Director of Legal / Procurement</span>
+          <p>Provides legal and procurement direction across transactions and engagements. His remit includes contractual oversight, supplier and partner management, and ensuring that decisions are compliant, commercially considered and responsibly documented.</p>
+          <p><strong>Experience:</strong> Legal and procurement experience supporting contractual oversight, vendor engagement and commercially responsible transactions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-grid shell">
+        <div class="story-images">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Construction professionals reviewing work on a building site">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Builders and engineers carrying out professional site work">
+          <img src="https://images.unsplash.com/photo-1541976590-713941681591?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Construction team overseeing a residential development">
+        </div>
+        <div class="story-copy">
+          <div class="eyebrow">Our approach</div>
+          <h2>People, place and possibility.</h2>
+          <p>Every project begins with a clear understanding of the objective. We combine local knowledge, commercial insight and collaborative working to uncover solutions that respond to how people live, invest and do business.</p>
+          <p>Our commitment is simple: to provide considered guidance, deliver confidently and remain focused on outcomes that make a lasting difference.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="affiliations" id="affiliations">
+      <div class="shell">
+        <div class="affiliations-heading">
+          <div>
+            <div class="eyebrow">Collaborations &amp; Affiliations</div>
+            <h2>Professional standards. Credible partnerships.</h2>
+          </div>
+          <p>Our affiliations strengthen accountability, professional practice and informed decision-making. They demonstrate our commitment to industry standards, regulatory compliance and work carried out responsibly across real estate, construction and the built environment.</p>
+        </div>
+
+        <div class="affiliation-logos" aria-label="Professional affiliations and collaborations">
+          <div class="affiliation-logo">
+            <img src="Screenshot%202026-12-07%20000530.png" alt="NIESV professional affiliation logo">
+          </div>
+          <div class="affiliation-logo">
+            <img src="Screenshot%202026-12-07%20000553.png" alt="Professional affiliation logo">
+          </div>
+          <div class="affiliation-logo">
+            <img src="Screenshot%202026-12-07%20000616.png" alt="Professional affiliation logo">
+          </div>
+          <div class="affiliation-logo">
+            <img src="Screenshot%202026-12-07%20000645.png" alt="Professional affiliation logo">
+          </div>
+          <div class="affiliation-logo">
+            <img src="Screenshot%202026-12-07%20000658.png" alt="Professional affiliation logo">
+          </div>
+          <div class="affiliation-logo">
+            <img src="Screenshot%202026-12-07%20000718.png" alt="Professional affiliation logo">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta shell" id="contact">
+      <h2>Trusted. Tested. Timeless.<br>Let’s shape your next property opportunity.</h2>
+      <a href="index.html">Start a conversation →</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <span>© 2026 Abraaj Realty</span>
+      <span>Real estate. Thoughtfully delivered.</span>
+    </div>
+  </footer>
+</body>
+</html>
