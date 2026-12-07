@@ -88,13 +88,13 @@
 .property-image.villa {
   background-image:
     linear-gradient(rgba(18,58,40,.05), rgba(18,58,40,.05)),
-    url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=88");
+    url("images/abraaj-villa.jpg");
 }
 
 .property-image.terrace {
   background-image:
     linear-gradient(rgba(18,58,40,.05), rgba(18,58,40,.05)),
-    url("https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1000&q=88");
+    url("images/abraaj-terrace.jpg");
 }
 
 /* Remove the existing illustration borders and window overlays */
@@ -121,7 +121,7 @@
   border-radius: 4px;
   background:
     linear-gradient(rgba(18,58,40,.02), rgba(18,58,40,.02)),
-    url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=88")
+    url("images/abraaj-hero.jpg")
       center / cover no-repeat;
   clip-path: none;
   filter: drop-shadow(0 28px 30px rgba(0,0,0,.16));
@@ -144,6 +144,9 @@
   width: 100%;
   height: 100%;
   transform: none;
+  background-image:
+    linear-gradient(rgba(18,58,40,.02), rgba(18,58,40,.02)),
+    url("images/abraaj-about.jpg");
   background-size: cover;
   background-position: center;
   filter: none;
@@ -155,6 +158,21 @@
     height: 335px;
   }
 }
+		.projects{background:#fff}
+		.project-intro{display:grid;grid-template-columns:1fr .8fr;gap:40px;align-items:end;margin-bottom:30px}
+		.project-intro p{margin:0;max-width:500px}
+		.project-card{overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--pale)}
+		.project-gallery{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:220px 220px;gap:5px;background:#fff}
+		.project-gallery figure{margin:0;overflow:hidden;background:#e8e8e3}
+		.project-gallery figure:first-child{grid-row:span 2}
+		.project-gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+		.project-gallery figure:hover img{transform:scale(1.035)}
+		.project-copy{padding:25px 28px 28px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+		.project-copy h3{margin:0 0 8px;font-size:1.35rem}
+		.project-copy p{margin:0;max-width:700px;font-size:.92rem}
+		.project-status{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;color:var(--green);font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+		.project-status:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+		@media(max-width:680px){.project-intro{grid-template-columns:1fr;gap:0}.project-gallery{grid-template-columns:1fr 1fr;grid-template-rows:190px 145px 145px}.project-gallery figure:first-child{grid-column:1/-1;grid-row:auto}.project-copy{grid-template-columns:1fr;padding:21px}.project-copy .button{justify-self:start}}
 	</style>
 </head>
 <body>
@@ -162,7 +180,7 @@
 	<header class="navbar"><div class="wrap navinner">
 		<a class="brand" href="#home" aria-label="Abraaj Realty home"><img src="abraaj-logo.png" alt="Abraaj Realty logo"><span class="brand-name">ABRAAJ<small>REALTY</small></span></a>
 		<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-<nav class="navlinks" aria-label="Main navigation"><a href="about.html">About</a><a href="#properties">Properties</a><a href="#services">Our services</a><a href="#contact">Contact</a></nav>
+<nav class="navlinks" aria-label="Main navigation"><a href="about.html">About</a><a href="#projects">Projects</a><a href="#properties">Properties</a><a href="#services">Our services</a><a href="#contact">Contact</a></nav>
 		<a class="button nav-cta" href="#contact">Enquire now <span aria-hidden="true">↗</span></a>
 	</div></header>
 	<main>
@@ -172,6 +190,7 @@
 		</div></section>
 		<div class="trust"><div class="wrap trust-inner"><div class="trust-item"><strong>Abuja</strong><span>Local market expertise</span></div><div class="trust-item"><strong>Homes</strong><span>Made for modern living</span></div><div class="trust-item"><strong>Guidance</strong><span>Support at every step</span></div><div class="trust-item"><strong>Trust</strong><span>People-first service</span></div></div></div>
 		<section id="about"><div class="wrap"><div class="about-grid"><div class="about-visual"><div class="building"></div><div class="about-quote">“A home is where your next chapter begins.”</div></div><div class="about-copy"><span class="eyebrow">About Abraaj Realty</span><h2>Property decisions, made with confidence.</h2><p>Abraaj Realty is a real estate company based in Abuja, Nigeria. We connect people with considered residential opportunities and provide clear, dependable guidance throughout their property journey.</p><p>Whether you are buying your first home, planning a move, or exploring an investment, our team is here to make the process straightforward and personal.</p><ul class="ticks"><li>Residential property</li><li>Personal guidance</li><li>Abuja-focused expertise</li><li>Flexible purchase options</li></ul><a class="button" href="#contact">Talk to our team <span aria-hidden="true">→</span></a></div></div><div class="leadership"><div class="leader"><strong>Bashir Saleh Abdu, Esq</strong><span>Chief Legal Officer</span></div><div class="leader"><strong>Abdullahi Khaleel Abdussalam</strong><span>Chief Executive Officer</span></div><div class="leader"><strong>Kamil Auwal Abubakar MNSE</strong><span>Chief Operations Officer</span></div></div></div></section>
+		<section class="projects" id="projects"><div class="wrap"><div class="project-intro"><div><span class="eyebrow">Our projects</span><h2>Building homes, one step at a time.</h2></div><p>Get a closer look at an ongoing Abraaj residential development. The latest site photographs show multiple homes taking shape, with blockwork and roof-stage construction progressing on site. We’ll share further project and location details as they become available.</p></div><article class="project-card"><div class="project-gallery" aria-label="Construction progress photographs"><figure><img src="WhatsApp Image 2026-12-07 at 06.59.06 (1).jpeg" alt="Aerial view of the ongoing residential construction site"></figure><figure><img src="WhatsApp Image 2026-12-07 at 06.59.07 (1).jpeg" alt="Top-down view of roof and building works in progress"></figure><figure><img src="WhatsApp Image 2026-12-07 at 06.59.07 (2).jpeg" alt="Residential units under construction, viewed from above"></figure><figure><img src="WhatsApp Image 2026-12-07 at 06.59.07 (3).jpeg" alt="Aerial angle showing blockwork and roof-stage construction"></figure><figure><img src="WhatsApp Image 2026-12-07 at 06.59.07.jpeg" alt="Construction progress across the residential development"></figure></div><div class="project-copy"><div><span class="project-status">Ongoing development</span><h3>Residential homes in progress</h3><p>Construction is underway across a collection of residential units. These progress images offer a snapshot of the work on site; contact our team for current updates, availability, and confirmed location information.</p></div><a class="button" href="#contact">Ask about this project <span aria-hidden="true">→</span></a></div></article></div></section>
 		<section class="properties" id="properties"><div class="wrap"><div class="section-head"><span class="eyebrow">Explore homes</span><h2>Space for the life you want.</h2><p>Choose from a range of thoughtfully considered home types. Contact our team for current availability, pricing, and details.</p></div><div class="property-grid">
 			<article class="property-card"><div class="property-image"><span class="badge">Apartment living</span></div><div class="property-body"><h3>2 & 3 Bedroom Flats</h3><p>Comfortable, practical layouts designed for everyday living.</p><div class="meta"><span>Location <strong>Jahi / Katampe</strong></span><span>+ BQ options</span></div></div></article>
 			<article class="property-card"><div class="property-image terrace"><span class="badge">Room to grow</span></div><div class="property-body"><h3>3 & 4 Bedroom Terraces</h3><p>Contemporary multi-level homes with space for family and guests.</p><div class="meta"><span>Location <strong>Abuja</strong></span><span>+ BQ options</span></div></div></article>
