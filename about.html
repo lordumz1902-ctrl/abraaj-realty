@@ -27,7 +27,7 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: "DM Sans", sans-serif;
+      font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       color: var(--ink);
       background: var(--paper);
       -webkit-font-smoothing: antialiased;
@@ -96,7 +96,8 @@
       margin-bottom: 24px;
     }
     .eyebrow::before { content: ""; width: 38px; height: 1px; background: var(--gold); }
-    h1, h2, h3 { font-family: "Manrope", sans-serif; margin-top: 0; }
+    h1, h2, h3 { font-family: "Manrope", Georgia, serif; margin-top: 0; }
+    .accent { color: var(--gold); }
     h1 { max-width: 650px; font-size: clamp(48px, 5.7vw, 78px); line-height: .98; letter-spacing: -.055em; margin-bottom: 28px; }
     .hero-copy p { max-width: 520px; font-size: 18px; line-height: 1.75; color: #536159; }
     .hero-image { position: relative; overflow: hidden; }
@@ -463,7 +464,7 @@
     <section class="hero">
       <div class="hero-copy">
         <div class="eyebrow">About Abraaj Realty</div>
-        <h1>Building value. Creating places.</h1>
+        <h1>Building value. <span class="accent">Creating places.</span></h1>
         <p>A people-first real estate company bringing insight, quality and thoughtful execution to every property journey.</p>
       </div>
       <div class="hero-image">
@@ -472,7 +473,7 @@
     </section>
 
     <section class="intro shell" id="about">
-      <h2>Real estate, with purpose and perspective.</h2>
+      <h2>Real estate, with <span class="accent">purpose</span> and perspective.</h2>
       <div class="intro-text">
         <p class="lead">Abraaj Realty creates and supports meaningful property opportunities through trusted advice, market understanding and a commitment to quality.</p>
         <p>Our approach combines careful planning with a clear understanding of people and place. From identifying opportunity to guiding the next step, we focus on solutions that are practical, considered and built to create lasting value.</p>
@@ -574,7 +575,7 @@
         </div>
         <div class="story-copy">
           <div class="eyebrow">Our approach</div>
-          <h2>People, place and possibility.</h2>
+          <h2>People, place and <span class="accent">possibility.</span></h2>
           <p>Every project begins with a clear understanding of the objective. We combine local knowledge, commercial insight and collaborative working to uncover solutions that respond to how people live, invest and do business.</p>
           <p>Our commitment is simple: to provide considered guidance, deliver confidently and remain focused on outcomes that make a lasting difference.</p>
         </div>
