@@ -173,6 +173,26 @@
 		.project-status{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;color:var(--green);font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 		.project-status:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
 		@media(max-width:680px){.project-intro{grid-template-columns:1fr;gap:0}.project-gallery{grid-template-columns:1fr 1fr;grid-template-rows:190px 145px 145px}.project-gallery figure:first-child{grid-column:1/-1;grid-row:auto}.project-copy{grid-template-columns:1fr;padding:21px}.project-copy .button{justify-self:start}}
+		/* Mobile header refinements: better hierarchy, wrapping, and menu affordance. */
+		@media(max-width:680px){
+			.topbar .wrap{min-height:0;padding:7px 0;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:center;white-space:normal}
+			.topbar .wrap>span{font-size:.68rem;line-height:1.35}
+			.toplinks{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 10px;font-size:.7rem;line-height:1.35}
+			.toplinks span{display:none}
+			.toplinks a{overflow-wrap:anywhere}
+			.navbar{box-shadow:0 3px 14px rgba(13,45,32,.08)}
+			.navinner{height:70px;gap:10px}
+			.brand{gap:7px;min-width:0}
+			.brand img{width:39px;height:44px;flex:0 0 auto}
+			.brand-name{font-size:1rem;letter-spacing:.04em}
+			.brand-name small{font-size:.6rem;letter-spacing:.17em}
+			.menu-toggle{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:5px;background:var(--pale);font-size:1.4rem;line-height:1}
+			.menu-toggle:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+			.navlinks{top:70px;padding:8px 20px 18px;gap:0;border-top:1px solid var(--line);box-shadow:0 14px 20px rgba(18,58,40,.1)}
+			.navlinks a{padding:12px 4px;border-bottom:1px solid var(--line)}
+			.navlinks a:last-child{border-bottom:0}
+			.navlinks a:not(.button):after{display:none}
+		}
 	</style>
 </head>
 <body>
